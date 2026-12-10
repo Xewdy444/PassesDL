@@ -216,7 +216,7 @@ class PassesClient:
             async with page.expect_response(
                 "https://www.passes.com/api/auth/password/login"
             ) as response_info:
-                await page.get_by_role("button", name="Sign in").click()
+                await page.get_by_role("button", name="Sign in", exact=True).click()
 
             return await StaticResponse.from_response(await response_info.value)
 
